@@ -1,0 +1,114 @@
+# Apache APISIX Routes Configuration
+# Hot-reloadable routes configuration - APISIX's best feature!
+# Changes to this file take effect WITHOUT restarting
+
+routes:
+  # Product Service Route
+  - uri: /api/products/*
+    name: products-route
+    methods:
+      - GET
+      - POST
+      - PUT
+      - DELETE
+      - PATCH
+    upstream:
+      type: roundrobin
+      nodes:
+        "host.docker.internal:5010": 1
+    plugins:
+      limit-count:
+        count: 100
+        time_window: 60
+        rejected_code: 429
+      response-rewrite:
+        headers:
+          X-Gateway-Name: "Apache-APISIX"
+          X-Gateway-Port: "9080"
+      cors:
+        allow_origins: "*"
+        allow_methods: "GET,POST,PUT,DELETE,PATCH,OPTIONS"
+        allow_headers: "Accept,Authorization,Content-Type"
+        expose_headers: "X-Service-Name,X-Service-Port,X-Gateway-Name,X-Gateway-Port"
+        max_age: 3600
+
+  - uri: /api/products
+    name: products-list-route
+    methods:
+      - GET
+      - POST
+    upstream:
+      type: roundrobin
+      nodes:
+        "host.docker.internal:5010": 1
+    plugins:
+      limit-count:
+        count: 100
+        time_window: 60
+        rejected_code: 429
+      response-rewrite:
+        headers:
+          X-Gateway-Name: "Apache-APISIX"
+          X-Gateway-Port: "9080"
+      cors:
+        allow_origins: "*"
+        allow_methods: "GET,POST,PUT,DELETE,PATCH,OPTIONS"
+        allow_headers: "Accept,Authorization,Content-Type"
+        expose_headers: "X-Service-Name,X-Service-Port,X-Gateway-Name,X-Gateway-Port"
+        max_age: 3600
+
+  # Order Service Route
+  - uri: /api/orders/*
+    name: orders-route
+    methods:
+      - GET
+      - POST
+      - PUT
+      - DELETE
+      - PATCH
+    upstream:
+      type: roundrobin
+      nodes:
+        "host.docker.internal:5011": 1
+    plugins:
+      limit-count:
+        count: 100
+        time_window: 60
+        rejected_code: 429
+      response-rewrite:
+        headers:
+          X-Gateway-Name: "Apache-APISIX"
+          X-Gateway-Port: "9080"
+      cors:
+        allow_origins: "*"
+        allow_methods: "GET,POST,PUT,DELETE,PATCH,OPTIONS"
+        allow_headers: "Accept,Authorization,Content-Type"
+        expose_headers: "X-Service-Name,X-Service-Port,X-Gateway-Name,X-Gateway-Port"
+        max_age: 3600
+
+  - uri: /api/orders
+    name: orders-list-route
+    methods:
+      - GET
+      - POST
+    upstream:
+      type: roundrobin
+      nodes:
+        "host.docker.internal:5011": 1
+    plugins:
+      limit-count:
+        count: 100
+        time_window: 60
+        rejected_code: 429
+      response-rewrite:
+        headers:
+          X-Gateway-Name: "Apache-APISIX"
+          X-Gateway-Port: "9080"
+      cors:
+        allow_origins: "*"
+        allow_methods: "GET,POST,PUT,DELETE,PATCH,OPTIONS"
+        allow_headers: "Accept,Authorization,Content-Type"
+        expose_headers: "X-Service-Name,X-Service-Port,X-Gateway-Name,X-Gateway-Port"
+        max_age: 3600
+
+#END
